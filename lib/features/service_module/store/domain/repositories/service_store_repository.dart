@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/features/service_module/store/domain/models/pending_service_details_model.dart';
@@ -21,7 +22,7 @@ class ServiceStoreRepository implements ServiceStoreRepositoryInterface {
       '${AppConstants.pendingServiceListUri}?limit=10&offset=$offset&filter=$type',
     );
     if (response.statusCode == 200) {
-      model = PendingServiceModel.fromJson(response.body);
+      model = PendingServiceModel.fromJson(response.contentMap);
     }
     return model;
   }
@@ -33,7 +34,7 @@ class ServiceStoreRepository implements ServiceStoreRepositoryInterface {
       '${AppConstants.pendingServiceDetailsUri}/$id',
     );
     if (response.statusCode == 200) {
-      model = PendingServiceDetailsModel.fromJson(response.body);
+      model = PendingServiceDetailsModel.fromJson(response.contentMap);
     }
     return model;
   }
@@ -58,7 +59,7 @@ class ServiceStoreRepository implements ServiceStoreRepositoryInterface {
       '${AppConstants.serviceListUri}?limit=10&offset=$offset&status=$status${search.isNotEmpty ? '&search=$search' : ''}${(categoryId != null && categoryId != 0) ? '&category_id=$categoryId' : ''}',
     );
     if (response.statusCode == 200) {
-      model = ServiceListModel.fromJson(response.body);
+      model = ServiceListModel.fromJson(response.contentMap);
     }
     return model;
   }
@@ -70,7 +71,7 @@ class ServiceStoreRepository implements ServiceStoreRepositoryInterface {
       '${AppConstants.serviceDetailsUri}/$id',
     );
     if (response.statusCode == 200) {
-      service = ServiceModel.fromJson(response.body);
+      service = ServiceModel.fromJson(response.contentMap);
     }
     return service;
   }

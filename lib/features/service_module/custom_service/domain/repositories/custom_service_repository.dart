@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/common/models/response_model.dart';
@@ -20,7 +21,7 @@ class CustomServiceRepository implements CustomServiceRepositoryInterface {
       '${AppConstants.customServiceRequestListUri}?type=$type&limit=10&offset=$offset',
     );
     if (response.statusCode == 200) {
-      model = CustomServiceRequestListModel.fromJson(response.body);
+      model = CustomServiceRequestListModel.fromJson(response.contentMap);
     }
     return model;
   }
@@ -32,7 +33,7 @@ class CustomServiceRepository implements CustomServiceRepositoryInterface {
       '${AppConstants.customServiceRequestListUri}/$id',
     );
     if (response.statusCode == 200) {
-      model = CustomServiceRequestDetailsModel.fromJson(response.body);
+      model = CustomServiceRequestDetailsModel.fromJson(response.contentMap);
     }
     return model;
   }
@@ -47,7 +48,7 @@ class CustomServiceRepository implements CustomServiceRepositoryInterface {
       '${AppConstants.customServiceRequestListUri}/$requestId/other-bids?limit=10&offset=$offset',
     );
     if (response.statusCode == 200) {
-      model = ProviderOfferListModel.fromJson(response.body);
+      model = ProviderOfferListModel.fromJson(response.contentMap);
     }
     return model;
   }

@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/features/service_module/service_campaign/domain/models/service_campaign_model.dart';
@@ -30,7 +31,7 @@ class ServiceCampaignRepository implements ServiceCampaignRepositoryInterface {
       '${AppConstants.serviceCampaignDetailsUri}/$id',
     );
     if (response.statusCode == 200) {
-      campaign = ServiceCampaignModel.fromJson(response.body);
+      campaign = ServiceCampaignModel.fromJson(response.contentMap);
     }
     return campaign;
   }

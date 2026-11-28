@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/features/service_module/store/domain/models/service_faq_model.dart';
@@ -15,7 +16,7 @@ class ServiceFaqRepository implements ServiceFaqRepositoryInterface {
       '${AppConstants.serviceFaqListUri}/$serviceId',
     );
     if (response.statusCode == 200) {
-      model = ServiceFaqModel.fromJson(response.body);
+      model = ServiceFaqModel.fromJson(response.contentMap);
     }
     return model;
   }

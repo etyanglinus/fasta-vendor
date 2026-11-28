@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
@@ -50,7 +51,7 @@ class ServiceRepository implements ServiceRepositoryInterface {
       '${AppConstants.serviceAiTitleUri}?name=${Uri.encodeComponent(name)}&langCode=$langCode',
     );
     if (response.statusCode == 200) {
-      return ServiceTitleDesModel.fromJson(response.body);
+      return ServiceTitleDesModel.fromJson(response.contentMap);
     }
     return null;
   }
@@ -64,7 +65,7 @@ class ServiceRepository implements ServiceRepositoryInterface {
       '${AppConstants.serviceAiDescriptionUri}?name=${Uri.encodeComponent(name)}&langCode=$langCode',
     );
     if (response.statusCode == 200) {
-      return ServiceTitleDesModel.fromJson(response.body);
+      return ServiceTitleDesModel.fromJson(response.contentMap);
     }
     return null;
   }
@@ -78,7 +79,7 @@ class ServiceRepository implements ServiceRepositoryInterface {
       '${AppConstants.serviceAiSeoUri}?name=${Uri.encodeComponent(name)}&description=${Uri.encodeComponent(description ?? '')}',
     );
     if (response.statusCode == 200) {
-      return ServiceSeoModel.fromJson(response.body);
+      return ServiceSeoModel.fromJson(response.contentMap);
     }
     return null;
   }
@@ -101,7 +102,7 @@ class ServiceRepository implements ServiceRepositoryInterface {
       '${AppConstants.serviceAiPriceVariationUri}?name=${Uri.encodeComponent(name)}&description=${Uri.encodeComponent(description ?? '')}',
     );
     if (response.statusCode == 200) {
-      return ServicePriceVariationModel.fromJson(response.body);
+      return ServicePriceVariationModel.fromJson(response.contentMap);
     }
     return null;
   }
@@ -115,7 +116,7 @@ class ServiceRepository implements ServiceRepositoryInterface {
       '${AppConstants.serviceAiTagsUri}?name=${Uri.encodeComponent(name)}&description=${Uri.encodeComponent(description ?? '')}',
     );
     if (response.statusCode == 200) {
-      return ServiceTagsModel.fromJson(response.body);
+      return ServiceTagsModel.fromJson(response.contentMap);
     }
     return null;
   }
@@ -130,7 +131,7 @@ class ServiceRepository implements ServiceRepositoryInterface {
       [],
     );
     if (response.statusCode == 200) {
-      return ServiceTitleSuggestionModel.fromJson(response.body);
+      return ServiceTitleSuggestionModel.fromJson(response.contentMap);
     }
     return null;
   }

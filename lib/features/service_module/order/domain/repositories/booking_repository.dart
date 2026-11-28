@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
@@ -25,7 +26,7 @@ class BookingRepository implements BookingRepositoryInterface {
       '${AppConstants.bookingListUri}?status=$status&limit=$limit&offset=$offset',
     );
     if (response.statusCode == 200) {
-      model = BookingListModel.fromJson(response.body);
+      model = BookingListModel.fromJson(response.contentMap);
     }
     return model;
   }
@@ -37,7 +38,7 @@ class BookingRepository implements BookingRepositoryInterface {
       '${AppConstants.bookingDetailsUri}$id',
     );
     if (response.statusCode == 200) {
-      model = BookingDetailsModel.fromJson(response.body);
+      model = BookingDetailsModel.fromJson(response.contentMap);
     }
     return model;
   }
@@ -95,8 +96,7 @@ class BookingRepository implements BookingRepositoryInterface {
       '${AppConstants.orderCancellationUri}?offset=1&limit=30&type=store',
     );
     if (response.statusCode == 200) {
-      orderCancellationBody = OrderCancellationBodyModel.fromJson(
-        response.body,
+      orderCancellationBody = OrderCancellationBodyModel.fromJson(response.contentMap,
       );
     }
     return orderCancellationBody;
@@ -115,7 +115,7 @@ class BookingRepository implements BookingRepositoryInterface {
     Response response = await apiClient.getData(uri);
     if (response.statusCode == 200) {
       list = [];
-      response.body['servicemen'].forEach(
+      response.contentMap['servicemen'].forEach(
         (v) => list!.add(AssignableServiceManModel.fromJson(v)),
       );
     }

@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/features/service_module/service_report/domain/models/service_earning_report_model.dart';
@@ -23,7 +24,7 @@ class ServiceReportRepository implements ServiceReportRepositoryInterface {
       '${AppConstants.serviceExpenseListUri}?limit=10&offset=$offset&from=$from&to=$to&search=${searchText ?? ''}',
     );
     if (response.statusCode == 200) {
-      expenseModel = ServiceExpenseModel.fromJson(response.body);
+      expenseModel = ServiceExpenseModel.fromJson(response.contentMap);
     }
     return expenseModel;
   }
@@ -39,7 +40,7 @@ class ServiceReportRepository implements ServiceReportRepositoryInterface {
       '${AppConstants.serviceTaxReportUri}?limit=10&offset=$offset&from=$from&to=$to',
     );
     if (response.statusCode == 200) {
-      taxReportModel = ServiceTaxReportModel.fromJson(response.body);
+      taxReportModel = ServiceTaxReportModel.fromJson(response.contentMap);
     }
     return taxReportModel;
   }
@@ -67,7 +68,7 @@ class ServiceReportRepository implements ServiceReportRepositoryInterface {
       '${AppConstants.serviceEarningReportUri}?module_id=$moduleId&offset=$offset&limit=10$filterQuery&type=$type',
     );
     if (response.statusCode == 200) {
-      earningReportModel = ServiceEarningReportModel.fromJson(response.body);
+      earningReportModel = ServiceEarningReportModel.fromJson(response.contentMap);
     }
     return earningReportModel;
   }

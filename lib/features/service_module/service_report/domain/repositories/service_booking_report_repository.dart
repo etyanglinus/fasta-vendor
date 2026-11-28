@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/features/service_module/service_report/domain/models/service_booking_report_model.dart';
@@ -30,7 +31,7 @@ class ServiceBookingReportRepository
       '${AppConstants.serviceBookingReportUri}?offset=$offset&limit=10$filterQuery&search=${searchText ?? ''}',
     );
     if (response.statusCode == 200) {
-      bookingReportModel = ServiceBookingReportModel.fromJson(response.body);
+      bookingReportModel = ServiceBookingReportModel.fromJson(response.contentMap);
     }
     return bookingReportModel;
   }

@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/features/service_module/service_report/domain/models/service_disbursement_report_model.dart';
@@ -18,8 +19,7 @@ class ServiceDisbursementRepository
       '${AppConstants.serviceDisbursementReportUri}?limit=10&offset=$offset',
     );
     if (response.statusCode == 200) {
-      disbursementReportModel = ServiceDisbursementReportModel.fromJson(
-        response.body,
+      disbursementReportModel = ServiceDisbursementReportModel.fromJson(response.contentMap,
       );
     }
     return disbursementReportModel;
