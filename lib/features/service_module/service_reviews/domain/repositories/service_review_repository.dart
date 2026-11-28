@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/features/service_module/service_reviews/domain/models/service_review_model.dart';
@@ -19,7 +20,7 @@ class ServiceReviewRepository implements ServiceReviewRepositoryInterface {
       '${AppConstants.vendorServiceReviewListUri}?limit=9999&offset=$offset${search.isNotEmpty ? '&search=$search' : ''}${serviceId != null ? '&service_id=$serviceId' : ''}',
     );
     if (response.statusCode == 200) {
-      model = ServiceReviewListModel.fromJson(response.body);
+      model = ServiceReviewListModel.fromJson(response.contentMap);
     }
     return model;
   }

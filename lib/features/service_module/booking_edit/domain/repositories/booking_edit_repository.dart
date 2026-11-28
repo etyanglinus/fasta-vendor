@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/common/models/response_model.dart';
@@ -17,7 +18,7 @@ class BookingEditRepository implements BookingEditRepositoryInterface {
       handleError: false,
     );
     if (response.statusCode == 200) {
-      return BookingEditCatalogResponseModel.fromJson(response.body);
+      return BookingEditCatalogResponseModel.fromJson(response.contentMap);
     }
     return null;
   }
@@ -35,7 +36,7 @@ class BookingEditRepository implements BookingEditRepositoryInterface {
     if (response.statusCode == 200) {
       return BookingEditPreviewResult(
         isSuccess: true,
-        preview: BookingEditPreviewModel.fromJson(response.body),
+        preview: BookingEditPreviewModel.fromJson(response.contentMap),
       );
     }
     return BookingEditPreviewResult(

@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/common/models/response_model.dart';
@@ -16,7 +17,7 @@ class ProviderConfigRepository implements ProviderConfigRepositoryInterface {
       AppConstants.serviceStoreSetupUri,
     );
     if (response.statusCode == 200) {
-      model = StoreSetupModel.fromJson(response.body);
+      model = StoreSetupModel.fromJson(response.contentMap);
     }
     return model;
   }

@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_response.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
@@ -21,7 +22,7 @@ class ServicemanRepository implements ServicemanRepositoryInterface {
       '${AppConstants.smListUri}?limit=10&offset=$offset',
     );
     if (response.statusCode == 200) {
-      model = ServiceManListModel.fromJson(response.body);
+      model = ServiceManListModel.fromJson(response.contentMap);
     }
     return model;
   }
@@ -33,7 +34,7 @@ class ServicemanRepository implements ServicemanRepositoryInterface {
       '${AppConstants.smDetailsUri}$id',
     );
     if (response.statusCode == 200) {
-      model = ServiceManModel.fromJson(response.body);
+      model = ServiceManModel.fromJson(response.contentMap);
     }
     return model;
   }
@@ -48,7 +49,7 @@ class ServicemanRepository implements ServicemanRepositoryInterface {
       '${AppConstants.smServicesUri}$id?limit=10&offset=$offset',
     );
     if (response.statusCode == 200) {
-      model = ServiceManCompletedBookingListModel.fromJson(response.body);
+      model = ServiceManCompletedBookingListModel.fromJson(response.contentMap);
     }
     return model;
   }
