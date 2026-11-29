@@ -33,7 +33,7 @@ New-api-responses.md
 /build/
 changes.zip
 changed_files.zip
-6ammart_store_build_app.sh
+fasta_store_build_app.sh
 git.sh
 
 # Web related
@@ -49,3 +49,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# CMake/NDK build cache (machine-specific paths)
+android/app/.cxx/

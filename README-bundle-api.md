@@ -622,7 +622,7 @@ Two things to know about this payload:
 `"is_available": false`. A vendor who cannot find an item cannot tell whether it is missing or
 ineligible, so grey it with a badge rather than hiding it.
 
-**Both variation shapes are sent, and `uses_food_variations` says which to render.** 6amMart has
+**Both variation shapes are sent, and `uses_food_variations` says which to render.** The platform has
 two, and an item may carry either:
 
 - `uses_food_variations: true` → read **`variations`**: named groups of labelled options whose

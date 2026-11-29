@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/helper/legacy_prefs_migration.dart';
 import 'dart:convert';
 import 'package:fasta_deliveries_store/common/controllers/theme_controller.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
@@ -260,6 +261,7 @@ import 'package:get/get.dart';
 Future<Map<String, Map<String, String>>> init() async {
   /// Core
   final sharedPreferences = await SharedPreferences.getInstance();
+  await migrateLegacyPreferenceKeys(sharedPreferences);
   Get.lazyPut(() => sharedPreferences);
   Get.lazyPut(
     () => ApiClient(
