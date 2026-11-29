@@ -456,26 +456,26 @@ class AppConstants {
       '/api/v1/vendor/service/basic-campaigns/leave';
 
   /// Shared Key
-  static const String theme = '6am_mart_store_theme';
-  static const String intro = '6am_mart_store_intro';
-  static const String token = '6am_mart_store_token';
-  static const String type = '6am_mart_store_type';
-  static const String countryCode = '6am_mart_store_country_code';
-  static const String languageCode = '6am_mart_store_language_code';
+  static const String theme = 'fasta_store_theme';
+  static const String intro = 'fasta_store_intro';
+  static const String token = 'fasta_store_token';
+  static const String type = 'fasta_store_type';
+  static const String countryCode = 'fasta_store_country_code';
+  static const String languageCode = 'fasta_store_language_code';
   static const String cacheCountryCode = 'cache_country_code';
   static const String cacheLanguageCode = 'cache_language_code';
-  static const String cartList = '6am_mart_store_cart_list';
-  static const String userPassword = '6am_mart_store_user_password';
-  static const String userAddress = '6am_mart_store_user_address';
-  static const String userNumber = '6am_mart_store_user_number';
-  static const String userType = '6am_mart_store_user_type';
-  static const String notification = '6am_mart_store_notification';
-  static const String notificationCount = '6am_mart_store_notification_count';
-  static const String searchHistory = '6am_mart_store_search_history';
-  static const String isStoreRegister = '6am_mart_store_registration';
+  static const String cartList = 'fasta_store_cart_list';
+  static const String userPassword = 'fasta_store_user_password';
+  static const String userAddress = 'fasta_store_user_address';
+  static const String userNumber = 'fasta_store_user_number';
+  static const String userType = 'fasta_store_user_type';
+  static const String notification = 'fasta_store_notification';
+  static const String notificationCount = 'fasta_store_notification_count';
+  static const String searchHistory = 'fasta_store_search_history';
+  static const String isStoreRegister = 'fasta_store_registration';
   static const String bluetoothMacAddress = 'bluetooth_mac_address';
-  static const String lowStockStatus = '6am_mart_store_low_stock';
-  static const String moduleType = '6am_mart_store_module_type';
+  static const String lowStockStatus = 'fasta_store_low_stock';
+  static const String moduleType = 'fasta_store_module_type';
 
   static const String topic = 'all_zone_store';
   static const String zoneTopic = 'zone_topic';
