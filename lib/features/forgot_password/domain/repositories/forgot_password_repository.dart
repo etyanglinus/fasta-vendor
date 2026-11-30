@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_error_message.dart';
 import 'dart:async';
 import 'package:fasta_deliveries_store/api/api_client.dart';
 import 'package:fasta_deliveries_store/common/models/response_model.dart';
@@ -43,7 +44,7 @@ class ForgotPasswordRepository implements ForgotPasswordRepositoryInterface {
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.body["message"]);
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
     return responseModel;
   }
@@ -58,7 +59,7 @@ class ForgotPasswordRepository implements ForgotPasswordRepositoryInterface {
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.body["message"]);
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
     return responseModel;
   }
@@ -82,7 +83,7 @@ class ForgotPasswordRepository implements ForgotPasswordRepositoryInterface {
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.body["message"]);
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
     return responseModel;
   }

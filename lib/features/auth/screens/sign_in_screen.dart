@@ -9,9 +9,13 @@ import 'package:fasta_deliveries_store/util/dimensions.dart';
 import 'package:fasta_deliveries_store/util/images.dart';
 import 'package:fasta_deliveries_store/util/styles.dart';
 import 'package:fasta_deliveries_store/common/widgets/custom_button_widget.dart';
+import 'package:fasta_deliveries_store/common/widgets/biometric_login_button.dart';
+import 'package:fasta_deliveries_store/helper/biometric_login_helper.dart';
+import 'package:flutter/foundation.dart';
 import 'package:fasta_deliveries_store/common/widgets/custom_snackbar_widget.dart';
 import 'package:fasta_deliveries_store/common/widgets/custom_text_field_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:fasta_deliveries_store/common/models/response_model.dart';
 import 'package:get/get.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -260,6 +264,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     );
                   },
                 ),
+                BiometricLoginButton(onCredentials: _biometricLogin),
                 SizedBox(
                   height:
                       Get.find<SplashController>().configModel != null &&
@@ -313,6 +318,31 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
+  Future<void> _openDashboard(AuthController authController) async {
+    authController.getModuleType() == 'rental'
+        ? await Get.find<TaxiProfileController>().getProfile()
+        : await Get.find<ProfileController>().getProfile();
+    Get.find<ProfileController>().initTrialWidgetNotShow();
+    Get.offAllNamed(RouteHelper.getInitialRoute());
+  }
+
+  /// Sign in with details unlocked by fingerprint / Face ID, through the same login as the form.
+  /// fieldType holds the account type the details were saved with (owner or employee).
+  Future<void> _biometricLogin(BiometricCredentials credentials) async {
+    AuthController authController = Get.find<AuthController>();
+    String type = credentials.fieldType.isNotEmpty ? credentials.fieldType : 'owner';
+    ResponseModel? status = await authController.login(credentials.identifier, credentials.password, type);
+    if (status == null) return; // subscription payment flow took over
+    if (status.isSuccess) {
+      await _openDashboard(authController);
+    } else if (status.statusCode == 401) {
+      await BiometricLoginHelper.disable();
+      showCustomSnackBar('biometric_password_changed'.tr);
+    } else {
+      showCustomSnackBar(status.message);
+    }
+  }
+
   void _login(AuthController authController) async {
     String email = _emailController.text.trim();
     String password = _passwordController.text.trim();
@@ -336,11 +366,10 @@ class _SignInScreenState extends State<SignInScreen> {
               } else {
                 authController.clearUserNumberAndPassword();
               }
-              authController.getModuleType() == 'rental'
-                  ? await Get.find<TaxiProfileController>().getProfile()
-                  : await Get.find<ProfileController>().getProfile();
-              Get.find<ProfileController>().initTrialWidgetNotShow();
-              Get.offAllNamed(RouteHelper.getInitialRoute());
+              if (!kIsWeb) {
+                await BiometricLoginHelper.offerAfterLogin(BiometricCredentials(identifier: email, password: password, fieldType: type));
+              }
+              await _openDashboard(authController);
             } else {
               showCustomSnackBar(status.message);
             }
