@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries_store/api/api_error_message.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:fasta_deliveries_store/api/api_client.dart';
@@ -125,7 +126,7 @@ class AuthService implements AuthServiceInterface {
   @override
   Future<ResponseModel?> manageLogin(Response response, String type) async {
     if (response.statusCode != 200) {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
 
     /// `{identical_code, message, content: {token, zone_wise_topic, module_type}, errors}`
