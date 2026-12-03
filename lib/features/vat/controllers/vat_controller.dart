@@ -14,7 +14,8 @@ class VatController extends GetxController {
   /// KRA PIN: A (individual) or P (company), 9 digits, a letter.
   static final RegExp pinPattern = RegExp(r'^[AP]\d{9}[A-Z]$');
 
-  static String normalizePin(String pin) => pin.replaceAll(RegExp(r'[\s\-]+'), '').toUpperCase();
+  static String normalizePin(String pin) =>
+      pin.replaceAll(RegExp(r'[\s\-]+'), '').toUpperCase();
 
   VatModel? _vat;
   VatModel? get vat => _vat;
@@ -41,7 +42,9 @@ class VatController extends GetxController {
     Response response = await apiClient.getData(AppConstants.vendorVatUri);
     if (response.statusCode == 200) {
       _vat = VatModel.fromJson(response.contentMap);
-      _registered = _vat!.vatStatus == 'unsubmitted' ? null : _vat!.vatRegistered;
+      _registered = _vat!.vatStatus == 'unsubmitted'
+          ? null
+          : _vat!.vatRegistered;
       _certificate = null;
       _errors = {};
     }
@@ -70,6 +73,46 @@ class VatController extends GetxController {
     update();
   }
 
+  Future<void> submitTcc() async {
+    if (_isSaving) return;
+    final file = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
+    );
+    if (file == null || file.files.isEmpty || _isSaving) return;
+    if (file.files.single.size > 4 * 1024 * 1024) {
+      showCustomSnackBar('certificate_too_large'.tr);
+      return;
+    }
+    _isSaving = true;
+    update();
+    try {
+      final response = await apiClient.postMultipartData(
+        '${AppConstants.vendorVatUri}/tcc',
+        <String, String>{},
+        [],
+        multipartDocument: [MultipartDocument('tcc_certificate', file)],
+        handleError: false,
+      );
+      if (response.statusCode == 200) {
+        _vat = VatModel.fromJson(response.contentMap);
+        showCustomSnackBar(
+          'Tax Compliance Certificate submitted for review.'.tr,
+          isError: false,
+        );
+      } else {
+        showCustomSnackBar(
+          'Could not submit the Tax Compliance Certificate.'.tr,
+        );
+      }
+    } catch (_) {
+      showCustomSnackBar('Could not submit the Tax Compliance Certificate.'.tr);
+    } finally {
+      _isSaving = false;
+      update();
+    }
+  }
+
   /// Returns true when saved.
   Future<bool> save(String pin) async {
     _errors = {};
@@ -80,7 +123,9 @@ class VatController extends GetxController {
     if (_registered == null) {
       _errors['vat_registered'] = 'choose_vat_registered'.tr;
     }
-    if (_registered == true && _certificate == null && _vat?.certificateUrl == null) {
+    if (_registered == true &&
+        _certificate == null &&
+        _vat?.hasCertificate != true) {
       _errors['certificate'] = 'upload_kra_certificate'.tr;
     }
     if (_errors.isNotEmpty) {
@@ -94,7 +139,9 @@ class VatController extends GetxController {
       AppConstants.vendorVatUri,
       {'kra_pin': cleaned, 'vat_registered': _registered! ? '1' : '0'},
       [],
-      multipartDocument: _certificate != null ? [MultipartDocument('certificate', _certificate)] : null,
+      multipartDocument: _certificate != null
+          ? [MultipartDocument('certificate', _certificate)]
+          : null,
       handleError: false,
     );
     _isSaving = false;
@@ -103,7 +150,10 @@ class VatController extends GetxController {
       _vat = VatModel.fromJson(response.contentMap);
       _certificate = null;
       update();
-      showCustomSnackBar((response.contentMap['saved_message'] ?? 'vat_saved'.tr).toString(), isError: false);
+      showCustomSnackBar(
+        (response.contentMap['saved_message'] ?? 'vat_saved'.tr).toString(),
+        isError: false,
+      );
       return true;
     }
 
@@ -111,7 +161,8 @@ class VatController extends GetxController {
     if (body is Map && body['errors'] is List) {
       for (final dynamic error in body['errors']) {
         if (error is Map && error['code'] != null) {
-          _errors[error['code'].toString()] = (error['message'] ?? '').toString();
+          _errors[error['code'].toString()] = (error['message'] ?? '')
+              .toString();
         }
       }
     }

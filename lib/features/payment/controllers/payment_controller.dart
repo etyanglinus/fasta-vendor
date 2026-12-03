@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fasta_deliveries_store/features/payment/domain/models/bank_info_body_model.dart';
 import 'package:fasta_deliveries_store/common/models/response_model.dart';
@@ -202,18 +205,41 @@ class PaymentController extends GetxController implements GetxService {
     update();
   }
 
+  Map<String?, String>? _withdrawalDraft;
+  String? _withdrawalRetryKey;
+  bool _submittingWithdrawal = false;
+
   Future<void> requestWithdraw(Map<String?, String> data) async {
+    if (_submittingWithdrawal) return;
+    if (!mapEquals(_withdrawalDraft, data)) {
+      final random = Random.secure();
+      _withdrawalRetryKey = List.generate(
+        16,
+        (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+      ).join();
+      _withdrawalDraft = Map.of(data);
+    }
+    _submittingWithdrawal = true;
     _isLoading = true;
     update();
-    bool isSuccess = await paymentServiceInterface.requestWithdraw(data);
-    if (isSuccess) {
-      Get.back();
-      getWithdrawList();
-      Get.find<ProfileController>().getProfile();
-      showCustomSnackBar('request_sent_successfully'.tr, isError: false);
+    try {
+      final isSuccess = await paymentServiceInterface.requestWithdraw({
+        ...data,
+        'idempotency_key': _withdrawalRetryKey!,
+      });
+      if (isSuccess) {
+        _withdrawalDraft = null;
+        _withdrawalRetryKey = null;
+        Get.back();
+        getWithdrawList();
+        Get.find<ProfileController>().getProfile();
+        showCustomSnackBar('request_sent_successfully'.tr, isError: false);
+      }
+    } finally {
+      _submittingWithdrawal = false;
+      _isLoading = false;
+      update();
     }
-    _isLoading = false;
-    update();
   }
 
   void setPaymentIndex(int index) {

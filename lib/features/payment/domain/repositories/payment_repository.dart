@@ -44,7 +44,7 @@ class PaymentRepository implements PaymentRepositoryInterface {
       AppConstants.withdrawRequestUri,
       data,
     );
-    return (response.statusCode == 200);
+    return response.statusCode == 200 || response.statusCode == 201;
   }
 
   @override

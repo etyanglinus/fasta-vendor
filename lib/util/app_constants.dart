@@ -2,7 +2,7 @@ import 'package:fasta_deliveries_store/features/language/domain/models/language_
 import 'package:fasta_deliveries_store/util/images.dart';
 
 class AppConstants {
-  static const String appName = 'Fasta Deliveries Vendor';
+  static const String appName = 'Vendor';
   static const double appVersion = 5.2;
 
   ///Flutter SDK: 3.47.5
@@ -516,24 +516,7 @@ class AppConstants {
       languageName: 'English',
       countryCode: 'US',
       languageCode: 'en',
-    ),
-    LanguageModel(
-      imageUrl: Images.arabic,
-      languageName: 'Arabic',
-      countryCode: 'SA',
-      languageCode: 'ar',
-    ),
-    LanguageModel(
-      imageUrl: Images.spanish,
-      languageName: 'Spanish',
-      countryCode: 'ES',
-      languageCode: 'es',
-    ),
-    LanguageModel(
-      imageUrl: Images.bangla,
-      languageName: 'Bengali',
-      countryCode: 'BN',
-      languageCode: 'bn',
+      
     ),
   ];
 }
